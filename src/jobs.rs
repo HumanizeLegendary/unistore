@@ -12,6 +12,7 @@ struct Job {
     log: Arc<Mutex<Vec<String>>>,
     done: Arc<AtomicBool>,
     success: Arc<AtomicBool>,
+    progress: Arc<AtomicU64>,
 }
 
 static JOBS: OnceLock<Mutex<HashMap<String, Job>>> = OnceLock::new();
@@ -30,9 +31,39 @@ fn push_line(log: &Arc<Mutex<Vec<String>>>, line: String) {
     }
 }
 
+/// Пытается извлечь целое число процентов (0–100) из строки вывода.
+/// Работает для шаблонов вида "45%", "45 %", "[=====>   ] 45%" и т.п.
+fn parse_percent(line: &str) -> Option<u64> {
+    let bytes = line.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i].is_ascii_digit() {
+            let start = i;
+            while i < bytes.len() && bytes[i].is_ascii_digit() {
+                i += 1;
+            }
+            let mut j = i;
+            while j < bytes.len() && bytes[j] == b' ' {
+                j += 1;
+            }
+            if j < bytes.len() && bytes[j] == b'%' {
+                let n: u64 = line[start..i].parse().ok()?;
+                if n <= 100 {
+                    return Some(n);
+                }
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    None
+}
+
 fn spawn_reader<R: Read + Send + 'static>(
     reader: R,
     log: Arc<Mutex<Vec<String>>>,
+    progress: Arc<AtomicU64>,
 ) -> thread::JoinHandle<()> {
     thread::spawn(move || {
         for line in BufReader::new(reader).lines() {
@@ -40,7 +71,10 @@ fn spawn_reader<R: Read + Send + 'static>(
                 Ok(l) => {
                     let l = l.trim_end().to_string();
                     if !l.trim().is_empty() {
-                        push_line(&log, l);
+                        push_line(&log, l.clone());
+                        if let Some(p) = parse_percent(&l) {
+                            progress.store(p, Ordering::SeqCst);
+                        }
                     }
                 }
                 Err(_) => break,
@@ -55,6 +89,7 @@ pub fn start(label: String, source: &str, program: &str, args: Vec<String>) -> S
     let log = Arc::new(Mutex::new(Vec::new()));
     let done = Arc::new(AtomicBool::new(false));
     let success = Arc::new(AtomicBool::new(false));
+    let progress = Arc::new(AtomicU64::new(0));
 
     {
         if let Ok(mut map) = jobs().lock() {
@@ -69,6 +104,7 @@ pub fn start(label: String, source: &str, program: &str, args: Vec<String>) -> S
                     log: log.clone(),
                     done: done.clone(),
                     success: success.clone(),
+                    progress: progress.clone(),
                 },
             );
         }
@@ -78,6 +114,7 @@ pub fn start(label: String, source: &str, program: &str, args: Vec<String>) -> S
 
     let source_owned = source.to_string();
     let program_owned = program.to_string();
+    let progress_reader = progress.clone();
     thread::spawn(move || {
         let spawned = Command::new(&program_owned)
             .args(&args)
@@ -92,8 +129,12 @@ pub fn start(label: String, source: &str, program: &str, args: Vec<String>) -> S
                 success.store(false, Ordering::SeqCst);
             }
             Ok(mut child) => {
-                let out_reader = child.stdout.take().map(|s| spawn_reader(s, log.clone()));
-                let err_reader = child.stderr.take().map(|s| spawn_reader(s, log.clone()));
+                let out_reader = child.stdout.take().map(|s| {
+                    spawn_reader(s, log.clone(), progress_reader.clone())
+                });
+                let err_reader = child.stderr.take().map(|s| {
+                    spawn_reader(s, log.clone(), progress_reader.clone())
+                });
                 let status = child.wait();
                 if let Some(h) = out_reader {
                     let _ = h.join();
@@ -135,6 +176,7 @@ pub fn get(id: &str) -> Option<Value> {
         "label": job.label,
         "done": job.done.load(Ordering::SeqCst),
         "success": job.success.load(Ordering::SeqCst),
+        "progress": job.progress.load(Ordering::SeqCst),
         "log": log,
     }))
 }

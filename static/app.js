@@ -454,6 +454,12 @@
           <div class="job-status">${busy
             ? `<span class="spinner"></span> ${esc(d.jobLabel || 'Выполняется…')}`
             : (d.jobOk ? '✓ Операция завершена' : '✗ Операция завершилась с ошибкой')}</div>
+          ${busy ? `
+            <div class="job-progress">
+              <div class="job-progress-bar" style="width: ${Number(d.progress || 0)}%"></div>
+            </div>
+            <div class="job-progress-text">${Number(d.progress || 0)}%</div>
+          ` : ''}
           <pre class="job-log">${esc((d.log || []).join('\n'))}</pre>
           ${!d.jobDone && app.source !== 'flatpak'
             ? '<div class="job-note">Для snap и apt может потребоваться пароль администратора в системном окне.</div>' : ''}
@@ -483,6 +489,7 @@
       jobLabel: null,
       jobDone: false,
       jobOk: false,
+      progress: 0,
       log: [],
       error: null,
     };
@@ -632,6 +639,11 @@
         st.innerHTML = `<span class="spinner"></span> ${esc(d.jobLabel || 'Выполняется…')}`;
       }
     }
+    const bar = box.querySelector('.job-progress-bar');
+    const txt = box.querySelector('.job-progress-text');
+    const pct = Number(d.progress || 0);
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = pct + '%';
     if (d.jobDone) {
       const note = box.querySelector('.job-note');
       if (note) note.remove();
@@ -654,6 +666,7 @@
         d.jobDone = !!j.done;
         d.jobOk = !!j.success;
         d.jobLabel = j.label || d.jobLabel;
+        d.progress = j.progress || 0;
         updateJobDom(d);
       }
       if (j.done) {

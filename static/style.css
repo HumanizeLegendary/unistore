@@ -1002,6 +1002,26 @@ main#view {
   white-space: pre-wrap;
   word-break: break-word;
 }
+.job-progress {
+  margin: 10px 0 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--pill-bg);
+  overflow: hidden;
+}
+.job-progress-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.job-progress-text {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 .job-note { margin-top: 7px; color: var(--muted); font-size: 12px; }
 .spinner {
   width: 14px;
