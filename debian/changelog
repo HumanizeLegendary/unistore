@@ -1,0 +1,8 @@
+unistore (1.0.0-1) unstable; urgency=medium
+
+  * Initial public release.
+  * Unified search and installation for Flathub, Snap Store and APT.
+  * GNOME-style Electron interface with light and dark themes.
+  * Logos for APT packages and programming languages.
+
+ -- HumanizeLegendary <252461732+HumanizeLegendary@users.noreply.github.com>  Sat, 19 Dec 2026 12:00:00 +0300

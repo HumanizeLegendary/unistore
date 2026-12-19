@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.HumanizeLegendary.UniStore</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>UniStore</name>
+  <summary>All your Linux apps in one store</summary>
+  <summary xml:lang="ru">Все приложения Linux в одном магазине</summary>
+  <description>
+    <p>UniStore brings Flathub (Flatpak), Snap Store and APT together in one desktop application with a clean GNOME-style interface.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Search Flathub, Snap Store and APT at the same time.</li>
+      <li>Browse apps, development tools, programming languages, games, packages and installed software.</li>
+      <li>See icons, screenshots, versions, licenses and homepages before installing.</li>
+      <li>Install and remove packages with a live log of the operation.</li>
+      <li>Automatic light and dark theme that follows the system setting.</li>
+    </ul>
+    <p>Installing APT and Snap packages asks for administrator access through the system authentication dialog. Flatpak packages are installed for the current user.</p>
+  </description>
+  <developer id="io.github.humanizelegendary">
+    <name>HumanizeLegendary</name>
+  </developer>
+  <launchable type="desktop-id">io.github.HumanizeLegendary.UniStore.desktop</launchable>
+  <url type="homepage">https://github.com/HumanizeLegendary/unistore</url>
+  <url type="bugtracker">https://github.com/HumanizeLegendary/unistore/issues</url>
+  <url type="vcs-browser">https://github.com/HumanizeLegendary/unistore</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Home screen with app categories and recommendations</caption>
+      <caption xml:lang="ru">Главный экран с категориями и рекомендациями</caption>
+      <image>https://raw.githubusercontent.com/HumanizeLegendary/unistore/main/screenshots/home-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Search across Flathub, Snap Store and APT</caption>
+      <caption xml:lang="ru">Поиск по Flathub, Snap Store и APT</caption>
+      <image>https://raw.githubusercontent.com/HumanizeLegendary/unistore/main/screenshots/search-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Programming languages with recognizable logos</caption>
+      <caption xml:lang="ru">Языки программирования с узнаваемыми логотипами</caption>
+      <image>https://raw.githubusercontent.com/HumanizeLegendary/unistore/main/screenshots/langs-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Package details before installation</caption>
+      <caption xml:lang="ru">Подробности пакета перед установкой</caption>
+      <image>https://raw.githubusercontent.com/HumanizeLegendary/unistore/main/screenshots/details-dark.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>System</category>
+    <category>PackageManager</category>
+  </categories>
+  <keywords>
+    <keyword>store</keyword>
+    <keyword>apps</keyword>
+    <keyword>flatpak</keyword>
+    <keyword>flathub</keyword>
+    <keyword>snap</keyword>
+    <keyword>apt</keyword>
+    <keyword>packages</keyword>
+    <keyword>install</keyword>
+  </keywords>
+  <provides>
+    <binary>unistore</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-19">
+      <description>
+        <p>First public release: unified search and installation for Flathub, Snap Store and APT, GNOME-style interface, and logos for APT packages.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

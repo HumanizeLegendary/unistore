@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=UniStore
+Name[ru]=UniStore
+GenericName=Application Store
+GenericName[ru]=Магазин приложений
+Comment=Flathub, Snap Store and APT in one app store
+Comment[ru]=Flathub, Snap Store и APT в одном магазине приложений
+Exec="/home/roman/Документы/Проект по умолчанию/unistore-rs/run.sh"
+Icon=/home/roman/Документы/Проект по умолчанию/unistore-rs/assets/unistore-512.png
+Path=/home/roman/Документы/Проект по умолчанию/unistore-rs
+Terminal=false
+Categories=Settings;PackageManager;
+Keywords=store;apps;flatpak;snap;apt;flathub;магазин;приложения;
+StartupNotify=true
+StartupWMClass=UniStore

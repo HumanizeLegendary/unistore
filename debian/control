@@ -1,0 +1,21 @@
+Source: unistore
+Section: admin
+Priority: optional
+Maintainer: HumanizeLegendary <252461732+HumanizeLegendary@users.noreply.github.com>
+Build-Depends: cargo, npm, curl
+Standards-Version: 4.6.2
+Homepage: https://github.com/HumanizeLegendary/unistore
+Rules-Requires-Root: no
+
+Package: unistore
+Architecture: amd64
+Depends: curl, ca-certificates, libgtk-3-0 | libgtk-3-0t64, libnss3, libxss1, libxtst6, libasound2 | libasound2t64, libgbm1, libxshmfence1, xdg-utils
+Recommends: flatpak, snapd, apt
+Description: unified app store for Flathub, Snap Store and APT
+ UniStore is a desktop application that brings Flathub (Flatpak),
+ Snap Store and APT together in one window with a GNOME-style
+ interface.
+ .
+ It can search all three sources at once, show icons, screenshots,
+ licenses and package details, and install or remove apps and
+ packages with a live log.

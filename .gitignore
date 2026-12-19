@@ -1,0 +1,19 @@
+# Rust
+/target/
+
+# Node/Electron
+/electron/node_modules/
+/electron/npm-debug.log*
+
+# Сборка пакетов
+/build/
+/dist/
+*.deb
+*.flatpak
+*.flatpakrepo
+/.flatpak-builder/
+
+# Редакторы и ОС
+.DS_Store
+*.swp
+*~

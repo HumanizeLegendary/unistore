@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=UniStore
+Name[ru]=UniStore
+GenericName=Application Store
+GenericName[ru]=Магазин приложений
+Comment=Flathub, Snap Store and APT in one app store
+Comment[ru]=Flathub, Snap Store и APT в одном магазине приложений
+Exec=unistore
+Icon=io.github.HumanizeLegendary.UniStore
+Terminal=false
+Categories=Settings;PackageManager;
+Keywords=store;apps;flatpak;snap;apt;flathub;магазин;приложения;
+StartupNotify=true
+StartupWMClass=UniStore

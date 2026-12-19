@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7c6cff"/>
+      <stop offset="0.5" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="128" y1="90" x2="128" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <filter id="shadow" x="36" y="70" width="184" height="170" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1e1b4b" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Фон -->
+  <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#bg)"/>
+  <circle cx="198" cy="52" r="66" fill="#ffffff" opacity="0.10"/>
+  <circle cx="46" cy="216" r="56" fill="#22d3ee" opacity="0.16"/>
+
+  <!-- Ручка пакета -->
+  <path d="M92 104V76a36 36 0 0 1 72 0v28" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Пакет -->
+  <g filter="url(#shadow)">
+    <rect x="54" y="90" width="148" height="122" rx="26" fill="url(#bag)"/>
+  </g>
+
+  <!-- Стрелка загрузки -->
+  <path d="M128 120v54" stroke="#4f46e5" stroke-width="14" stroke-linecap="round"/>
+  <path d="M105 154l23 23 23-23" fill="none" stroke="#4f46e5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

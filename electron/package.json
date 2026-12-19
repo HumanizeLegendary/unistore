@@ -1,0 +1,21 @@
+{
+  "name": "unistore",
+  "productName": "UniStore",
+  "version": "1.0.0",
+  "description": "UniStore — единый магазин приложений: Flathub, Snap Store и APT",
+  "license": "GPL-3.0-or-later",
+  "author": "HumanizeLegendary",
+  "homepage": "https://github.com/HumanizeLegendary/unistore",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HumanizeLegendary/unistore.git"
+  },
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "31.7.7"
+  }
+}
